@@ -7,8 +7,16 @@ import os
 import json
 from discord.ext import commands
 from discord import Permissions, Webhook, message
+import asyncio
 import aiohttp
-aiohttp_session = aiohttp.ClientSession(connector=aiohttp.TCPConnector(verify_ssl=False))
+
+loop = asyncio.new_event_loop()
+asyncio.set_event_loop(loop)
+
+aiohttp_session = aiohttp.ClientSession(
+    connector=aiohttp.TCPConnector(verify_ssl=False)
+)
+
 
 client = commands.Bot(command_prefix="!", intents = discord.Intents.all())
 
